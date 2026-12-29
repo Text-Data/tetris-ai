@@ -1,5 +1,7 @@
 # Tetris AI (Neuroevolution)
 
+![Demo](demo.gif)
+
 An AI bot for Tetris trained from scratch using a **genetic algorithm** and a lightweight neural network built with **PyTorch**. The graphical interface is implemented using **Pygame**.
 
 ## How It Works
