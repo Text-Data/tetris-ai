@@ -19,6 +19,7 @@ These 4 values are fed into a feedforward neural network (`4 -> 32 -> 1` with a 
 
 ## Project Structure
 
+* `app.py` — interactive CLI menu to launch either the AI demo or training mode.
 * `train_tetris.py` — trains the population using neuroevolution, renders the top-performing bot in real time, and saves training checkpoints.
 * `watch_bot.py` — runs a visual demo of the pre-trained model playing Tetris.
 * `best_overall.pth` — saved weights of the highest-scoring agent achieved during training.
@@ -26,10 +27,15 @@ These 4 values are fed into a feedforward neural network (`4 -> 32 -> 1` with a 
 
 ## Installation & Usage
 
+### Option 1: Windows Executable (No Python Required)
+Download the latest archive from the **Releases** section on the right, extract all files into one folder, and run `TetrisAI.exe`.
+
+### Option 2: Run from Source
+
 1. **Clone the repository:**
    ```bash
-   git clone git@github.com:YOUR_USERNAME/YOUR_REPO_NAME.git
-   cd YOUR_REPO_NAME
+   git clone git@github.com:Text-Data/tetris-ai.git
+   cd tetris-ai
    ```
 
 2. **Install dependencies:**
@@ -38,16 +44,11 @@ These 4 values are fed into a feedforward neural network (`4 -> 32 -> 1` with a 
    ```
    *(Note: `torch-directml` is only required for `train_tetris.py` on Windows; `watch_bot.py` runs purely on standard CPU `torch`).*
 
-3. **Watch the trained AI play:**
+3. **Launch interactive menu (recommended):**
    ```bash
-   python watch_bot.py
+   python app.py
    ```
-   *Controls:* Press `ESC` to restart the game.
 
-4. **Train from scratch (or resume from a checkpoint):**
-   ```bash
-   python train_tetris.py
-   ```
-   *Controls:*
-   * `R` — toggle rendering on/off (disabling rendering significantly speeds up training).
-   * `S` — manually save current progress to `checkpoint.pth`.
+4. **Or run scripts individually:**
+   * `python watch_bot.py` — watch the trained AI play (`ESC` to restart).
+   * `python train_tetris.py` — train from scratch or resume from a checkpoint (`R` to toggle rendering, `S` to save progress).
