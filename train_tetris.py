@@ -2,18 +2,23 @@ import pygame, random, os, time
 import numpy as np
 import torch
 import torch.nn as nn
-import torch_directml
 from concurrent.futures import ProcessPoolExecutor
+try:
+    import torch_directml
+    device = torch_directml.device()
+except Exception:
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
 MAX_GENERATIONS = 50
 GEN_TIMEOUT_SEC = 180
 POP_SIZE = 50
 GAMES_PER_BOT = 3
 CPU_WORKERS = 8
 CHECKPOINT_PATH = "checkpoint.pth"
-device = torch_directml.device()
 BS, W, H, SW, SH = 22, 10, 20, 320, 500
 BG, GRID, TXT = (16, 16, 22), (34, 34, 46), (225, 225, 235)
 COLORS = [BG, (168, 85, 247), (34, 211, 238), (249, 115, 22), (74, 222, 128), (244, 63, 94), (250, 204, 21), (96, 165, 250)]
+
 SHAPES = [
     [[1, 5, 9, 13], [4, 5, 6, 7]],
     [[4, 5, 9, 10], [2, 6, 5, 9]],
