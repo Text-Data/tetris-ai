@@ -2,7 +2,6 @@ import multiprocessing
 import os
 import sys
 
-# Важно: импортируем ваши скрипты
 import train_tetris
 import watch_bot
 
@@ -20,8 +19,8 @@ def main():
         choice = input("Select mode [1/2/0]: ").strip()
         
         if choice == "1":
-            if not os.path.exists("best_overall.pth"):
-                print("\n[ERROR] File 'best_overall.pth' not found next to the .exe!")
+            if not os.path.exists(watch_bot.MODEL_PATH):
+                print("\n[ERROR] File 'best_overall.pth' not found!")
                 input("Press Enter to return...")
                 continue
             print("\nStarting AI Demo... (Press ESC in game to restart, close window to return)")
@@ -37,6 +36,5 @@ def main():
             print("\nInvalid choice!")
 
 if __name__ == "__main__":
-    # ОБЯЗАТЕЛЬНО для работы ProcessPoolExecutor внутри .exe на Windows!
     multiprocessing.freeze_support()
     main()
