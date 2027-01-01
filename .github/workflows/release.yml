@@ -35,11 +35,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install dependencies
+      - name: Install dependencies (CPU PyTorch)
         run: |
           python -m pip install --upgrade pip
-          grep -v "torch-directml" requirements.txt > req-linux.txt
-          pip install -r req-linux.txt pyinstaller
+          pip install torch --index-url https://pytorch.org
+          pip install pygame numpy pyinstaller
       - name: Build Linux Binary
         run: |
           pyinstaller --onefile --name TetrisAI-linux --add-data "best_overall.pth:." app.py
@@ -60,4 +60,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete ${{ github.ref_name }} -R ${{ github.repository }} --yes || true
-          gh release create ${{ github.ref_name }} -R ${{ github.repository }} TetrisAI.exe TetrisAI-linux --title "${{ github.ref_name }}" --generate-notes
+          gh release create ${{ github.ref_name }} -R ${{ github.repository }} TetrisAI.exe TetrisAI-linux --title "v1.1.0 — Tetris AI (Windows & Linux Binaries)" --generate-notes
