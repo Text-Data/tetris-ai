@@ -29,28 +29,40 @@ These 4 values are fed into a feedforward neural network (`4 -> 32 -> 1` with a 
 
 ## Installation & Usage
 
-### Option 1: Windows Executable (No Python Required)
-Download the latest archive from the **Releases** section on the right, extract all files into one folder, and run `TetrisAI.exe`.
+### Option 1: Pre-built Binaries (No Python Required)
+
+Download the latest release from the **Releases** section on the right:
+
+- **Windows:** extract `TetrisAI.exe` (and `best_overall.pth`) from the release archive and run `TetrisAI.exe`.
+- **Linux:** download `TetrisAI-linux`, make it executable, and run it:
+
+    chmod +x TetrisAI-linux
+    ./TetrisAI-linux
 
 ### Option 2: Run from Source
 
 1. **Clone the repository:**
-   ```bash
-   git clone git@github.com:Text-Data/tetris-ai.git
-   cd tetris-ai
-   ```
+
+    git clone git@github.com:Text-Data/tetris-ai.git
+    cd tetris-ai
 
 2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *(Note: `torch-directml` is only required for `train_tetris.py` on Windows; `watch_bot.py` runs purely on standard CPU `torch`).*
+
+- **Windows:**
+
+    pip install -r requirements.txt
+
+- **Linux:**
+
+    pip install torch pygame numpy
+
+*(On Linux, `torch-directml` is not needed — standard CPU `torch` is sufficient for both `watch_bot.py` and `train_tetris.py`.)*
 
 3. **Launch interactive menu (recommended):**
-   ```bash
-   python app.py
-   ```
+
+    python app.py
 
 4. **Or run scripts individually:**
-   * `python watch_bot.py` — watch the trained AI play (`ESC` to restart).
-   * `python train_tetris.py` — train from scratch or resume from a checkpoint (`R` to toggle rendering, `S` to save progress).
+
+- `python watch_bot.py` — watch the trained AI play (`ESC` to restart).
+- `python train_tetris.py` — train from scratch or resume from a checkpoint (`R` to toggle rendering, `S` to save progress).
