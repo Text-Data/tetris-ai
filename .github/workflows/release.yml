@@ -59,5 +59,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete ${{ github.ref_name }} --yes || true
-          gh release create ${{ github.ref_name }} TetrisAI.exe TetrisAI-linux --title "${{ github.ref_name }}" --generate-notes
+          gh release delete ${{ github.ref_name }} -R ${{ github.repository }} --yes || true
+          gh release create ${{ github.ref_name }} -R ${{ github.repository }} TetrisAI.exe TetrisAI-linux --title "${{ github.ref_name }}" --generate-notes
