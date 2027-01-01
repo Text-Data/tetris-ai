@@ -1,9 +1,9 @@
 import multiprocessing
 import os
 import sys
-
 import train_tetris
 import watch_bot
+from tetris_core import get_model_path
 
 def main():
     while True:
@@ -15,21 +15,18 @@ def main():
         print("2. Train AI from scratch / checkpoint (train_tetris.py)")
         print("0. Exit")
         print("========================================")
-        
         choice = input("Select mode [1/2/0]: ").strip()
-        
         if choice == "1":
-            if not os.path.exists(watch_bot.MODEL_PATH):
-                print("\n[ERROR] File 'best_overall.pth' not found!")
+            model_path = get_model_path("best_overall.pth")
+            if not os.path.exists(model_path):
+                print(f"\n[ERROR] File not found: {model_path}")
                 input("Press Enter to return...")
                 continue
             print("\nStarting AI Demo... (Press ESC in game to restart, close window to return)")
             watch_bot.main()
-            
         elif choice == "2":
             print("\nStarting AI Training... (R - toggle render, S - save checkpoint)")
             train_tetris.main()
-            
         elif choice == "0":
             sys.exit(0)
         else:
